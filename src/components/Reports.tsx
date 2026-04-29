@@ -89,7 +89,8 @@ export default function Reports() {
               <XAxis dataKey="x" name="Gecikme (gün)" tick={{ fontSize: 11, fill: '#64748b' }} />
               <YAxis dataKey="y" name="Maliyet (K₺)" tick={{ fontSize: 11, fill: '#64748b' }} />
               <ZAxis dataKey="z" range={[60, 200]} />
-              <Tooltip cursor={{ strokeDasharray: '3 3' }} formatter={(v: number, n: string) => [n === 'y' ? `${v}K ₺` : `${v} gün`, n === 'y' ? 'Maliyet' : 'Gecikme']} />
+              {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+              <Tooltip cursor={{ strokeDasharray: '3 3' }} formatter={((v: unknown, n: unknown) => [n === 'y' ? `${Number(v ?? 0)}K ₺` : `${Number(v ?? 0)} gün`, n === 'y' ? 'Maliyet' : 'Gecikme']) as any} />
               <Scatter data={scatterData} fill="#2563eb" fillOpacity={0.7} />
             </ScatterChart>
           </ResponsiveContainer>
@@ -102,7 +103,8 @@ export default function Reports() {
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
               <XAxis type="number" tick={{ fontSize: 11, fill: '#64748b' }} tickFormatter={v => `${(v / 1000).toFixed(0)}K`} />
               <YAxis type="category" dataKey="title" width={130} tick={{ fontSize: 11, fill: '#64748b' }} />
-              <Tooltip formatter={(v: number) => formatCurrency(v)} />
+              {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+              <Tooltip formatter={((v: unknown) => formatCurrency(Number(v ?? 0))) as any} />
               <Bar dataKey="totalCost" radius={[0, 4, 4, 0]} name="Toplam Maliyet">
                 {topRecords.map((_, i) => <Cell key={i} fill={COLORS[i]} />)}
               </Bar>

@@ -169,7 +169,8 @@ export default function Flowchart() {
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
               <XAxis dataKey="stage" tick={{ fontSize: 11, fill: '#64748b' }} />
               <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
-              <Tooltip formatter={(v: number) => [`${v.toFixed(1)} gün`, 'Gecikme']} />
+              {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+              <Tooltip formatter={((v: unknown) => [`${Number(v ?? 0).toFixed(1)} gün`, 'Gecikme']) as any} />
               <Bar dataKey="gecikme" radius={[6, 6, 0, 0]} name="Gecikme">
                 {stageDelayData.map((d, i) => (
                   <Cell key={i} fill={d.gecikme === Math.max(...stageDelayData.map(x => x.gecikme)) ? '#dc2626' : STAGE_COLORS[i]} />
@@ -200,7 +201,8 @@ export default function Flowchart() {
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
               <XAxis type="number" tick={{ fontSize: 11, fill: '#64748b' }} tickFormatter={v => `${(v/1000).toFixed(0)}K`} />
               <YAxis type="category" dataKey="stage" width={100} tick={{ fontSize: 11, fill: '#64748b' }} />
-              <Tooltip formatter={(v: number) => formatCurrency(v)} />
+              {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+              <Tooltip formatter={((v: unknown) => formatCurrency(Number(v ?? 0))) as any} />
               <Bar dataKey="maliyet" radius={[0, 6, 6, 0]} name="Maliyet">
                 {stageDelayData.map((_, i) => (
                   <Cell key={i} fill={STAGE_COLORS[i]} />

@@ -1,9 +1,11 @@
-import React from 'react';
 import { TrendingDown, Clock, AlertTriangle, CheckCircle, DollarSign } from 'lucide-react';
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar, Legend
 } from 'recharts';
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const tooltipCurrency = (v: any) => formatCurrency(Number(v ?? 0));
 import { useApp } from '../context/AppContext';
 
 const COLORS = ['#1e3a5f', '#2563eb', '#3b82f6', '#60a5fa', '#93c5fd'];
@@ -82,7 +84,8 @@ export default function Dashboard() {
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
               <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#64748b' }} />
               <YAxis tick={{ fontSize: 11, fill: '#64748b' }} tickFormatter={v => `${(v / 1000).toFixed(0)}K`} />
-              <Tooltip formatter={(v: number) => formatCurrency(v)} />
+              {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+              <Tooltip formatter={((v: unknown) => [tooltipCurrency(v), '']) as any} />
               <Area type="monotone" dataKey="maliyet" stroke="#2563eb" fill="url(#costGrad)" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
@@ -98,7 +101,8 @@ export default function Dashboard() {
                   <Cell key={i} fill={COLORS[i % COLORS.length]} />
                 ))}
               </Pie>
-              <Tooltip formatter={(v: number) => formatCurrency(v)} />
+              {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+              <Tooltip formatter={((v: unknown) => [tooltipCurrency(v), '']) as any} />
               <Legend iconType="circle" iconSize={8} />
             </PieChart>
           </ResponsiveContainer>
